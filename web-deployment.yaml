@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synergychat-web
+  labels:
+    app: synergychat-web
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: synergychat-web
+  template:
+    metadata:
+      labels:
+        app: synergychat-web
+    spec:
+      containers:
+      - image: docker.io/bootdotdev/synergychat-web:latest
+        imagePullPolicy: Always
+        name: synergychat-web
+        env:
+        - name: API_URL
+          valueFrom:
+            configMapKeyRef:
+              name: synergychat-web-configmap
+              key: API_URL
+        - name: WEB_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: synergychat-web-configmap
+              key: WEB_PORT
